@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Paddock — Press</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paddock.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpolygon points='48,17 63.5,35.5 32.5,35.5' fill='%230F3D2E'/%3E%3Ccircle cx='48' cy='52' r='22' fill='%230F3D2E'/%3E%3C/svg%3E">
+<script src="paddock-loader.js"></script>
+<style>
+  .page-head{padding:clamp(120px,14vw,190px) 0 clamp(44px,5vw,72px)}
+  .page-head h1{font-size:clamp(2.6rem,5.4vw,4.6rem);max-width:18ch}
+  .fact{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:22px 8px;border-bottom:1px solid var(--hair);align-items:baseline}
+  .fact .f-k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--grey)}
+  .fact .f-v{font-size:1rem;color:var(--ink-soft)}
+  .fact .f-v b{color:var(--ink);font-weight:600}
+</style>
+</helmet>
+
+<nav class="scrolled" data-screen-label="Nav">
+  <div class="nav-left">
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#services">Service</a>
+      <a class="nav-link" href="index.html#membership">Membership</a>
+      <a class="nav-link" href="index.html#locations">Locations</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-ico" href="dashboard.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></a>
+    <a class="btn btn-paper" href="booking.html">Book</a>
+  </div>
+</nav>
+
+<header class="page-head" data-screen-label="Press head">
+  <div class="wrap" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center">
+    <div>
+      <p class="label" style="margin-bottom:26px"><span class="idx">01</span>Press</p>
+      <h1>Paddock, <b style="font-weight:600">in brief.</b></h1>
+      <p class="lede" style="margin-top:28px;max-width:54ch">Everything a story needs, on one page. For interviews, imagery, or lounge visits: <b style="color:var(--ink);font-weight:600">press@paddockoil.com</b>.</p>
+    </div>
+    <div class="care-photo" data-art-direction="Editorial still — marque at dusk outside a lounge, cinematic, no lens flare">
+      <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=1200&q=70" alt="Editorial still from the Paddock press kit" loading="lazy">
+      <span class="chip">Stills &amp; b-roll on request</span>
+    </div>
+  </div>
+</header>
+
+<section data-screen-label="Fact sheet" style="padding-bottom:clamp(70px,9vw,120px)">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:22px">Fact sheet</p>
+    <div style="border-top:1px solid var(--hair);max-width:880px">
+      <div class="fact"><span class="f-k">What</span><span class="f-v">A one-hour, factory-spec oil service club for European marques — between the quick lube and the dealership.</span></div>
+      <div class="fact"><span class="f-k">Founded</span><span class="f-v"><b>2019</b> · First lounge in Encinitas, California</span></div>
+      <div class="fact"><span class="f-k">Footprint</span><span class="f-v"><b>47 lounges</b> across 16 states, all company-owned. No franchises.</span></div>
+      <div class="fact"><span class="f-k">Volume</span><span class="f-v"><b>210,000+</b> services, each photographed and torque-logged</span></div>
+      <div class="fact"><span class="f-k">Price</span><span class="f-v">Signature service from <b>$265</b> · Club membership <b>$79/month</b></span></div>
+      <div class="fact"><span class="f-k">The guarantee</span><span class="f-v" data-legal="concept placeholder — legal review required">Sixty minutes, hood up to hood down — a minute over and the service is free. Eleven payouts in seven years.</span></div>
+      <div class="fact"><span class="f-k">Marques</span><span class="f-v">Porsche, BMW, Mercedes-Benz, Audi, Land Rover, Volvo, Jaguar, Bentley, and other European marques</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Boilerplate" style="background:var(--paper-warm);border-top:1px solid var(--hair);padding:clamp(70px,9vw,120px) 0">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start">
+    <div>
+      <p class="label" style="margin-bottom:22px">Boilerplate</p>
+      <p style="font-size:1rem;line-height:1.8;color:var(--ink-soft);max-width:56ch">Paddock is the one-hour service club for European marques. Founded in 2019 by enthusiasts tired of choosing between ten-minute drive-throughs and $500 dealership oil changes that take the car for days, Paddock delivers factory-spec service — approved oils, OEM filtration, hand-torqued and logged — in sixty guaranteed minutes, from lounges with espresso bars, massage chairs, and a glass wall into the bay. Paddock operates 47 company-owned lounges across 16 states.</p>
+    </div>
+    <div>
+      <p class="label" style="margin-bottom:22px">Brand marks</p>
+      <div style="display:flex;flex-direction:column;gap:16px;max-width:420px">
+        <div style="background:#fff;border:1px solid var(--hair);border-radius:6px;padding:34px 40px;display:flex;align-items:center;gap:16px">
+          <svg width="34" height="34" viewBox="0 0 96 96"><circle cx="48" cy="48" r="39" fill="none" stroke="#0D0F11" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#0F3D2E"></polygon><circle cx="48" cy="52" r="14.7" fill="#0F3D2E"></circle></svg>
+          <span style="font-family:'Baskervville',Georgia,serif;font-size:26px">Paddock</span>
+        </div>
+        <div style="background:var(--night);border-radius:6px;padding:34px 40px;display:flex;align-items:center;gap:16px">
+          <svg width="34" height="34" viewBox="0 0 96 96"><circle cx="48" cy="48" r="39" fill="none" stroke="#FAFAF8" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>
+          <span style="font-family:'Baskervville',Georgia,serif;font-size:26px;color:#FAFAF8">Paddock</span>
+        </div>
+        <a class="tlink" href="contact.html" style="align-self:flex-start;margin-top:8px">Request the full kit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="index.html" style="color:var(--paper)"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+        <p>The one-hour service club for European marques. Factory-spec care, in lounges you'll actually want to sit in.</p>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <a href="index.html#services">The Line</a><a href="index.html#hour">The Hour</a><a href="index.html#care">Care Menu</a><a href="index.html#membership">Membership</a><a href="index.html#locations">Locations</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="story.html">Our story</a><a href="careers.html">Careers</a><a href="careers.html#program">Master technician program</a><a href="press.html">Press</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="gift.html">Gift the Hour</a><a href="partners.html">Paddock for dealerships</a><a href="partners.html#fleet">Fleet &amp; collections</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Paddock Motor Company · paddockoil.com</span>
+      <span>All marque names are the property of their respective manufacturers and indicate service specialization only.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+</body>
+</html>

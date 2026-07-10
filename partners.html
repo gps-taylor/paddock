@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Paddock — Dealerships, fleets &amp; collections</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paddock.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpolygon points='48,17 63.5,35.5 32.5,35.5' fill='%230F3D2E'/%3E%3Ccircle cx='48' cy='52' r='22' fill='%230F3D2E'/%3E%3C/svg%3E">
+<script src="paddock-loader.js"></script>
+<style>
+  .page-head{padding:clamp(120px,14vw,190px) 0 clamp(44px,5vw,72px)}
+  .page-head h1{font-size:clamp(2.6rem,5.4vw,4.6rem);max-width:18ch}
+</style>
+</helmet>
+
+<nav class="scrolled" data-screen-label="Nav">
+  <div class="nav-left">
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#services">Service</a>
+      <a class="nav-link" href="index.html#membership">Membership</a>
+      <a class="nav-link" href="index.html#locations">Locations</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-ico" href="dashboard.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></a>
+    <a class="btn btn-paper" href="booking.html">Book</a>
+  </div>
+</nav>
+
+<header class="page-head" data-screen-label="Partners head">
+  <div class="wrap" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center">
+    <div>
+      <p class="label" style="margin-bottom:26px"><span class="idx">01</span>Paddock for dealerships</p>
+      <h1>Your service lane is booked out. <b style="font-weight:600">Ours isn't.</b></h1>
+      <p class="lede" style="margin-top:28px;max-width:54ch">Route oil-service overflow to Paddock. Your customer gets the hour instead of the three-week wait — and comes back to you for the work that needs your shop.</p>
+    </div>
+    <div class="care-photo" data-art-direction="Customer's marque under the porte-cochère, keys changing hands, dark and composed">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=70" alt="A customer's car arriving at Paddock" loading="lazy">
+      <span class="chip">Same standard · Your customer</span>
+    </div>
+  </div>
+</header>
+
+<section data-screen-label="Dealership benefits" style="padding-bottom:clamp(70px,9vw,120px)">
+  <div class="wrap">
+    <div class="amenity" style="border-top:1px solid var(--hair)">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"></path></svg></span>
+      <div><h3>Overflow relief, factory standard</h3><p>Same approval codes, OEM filtration, torque logs — service your brand can put its name behind, without adding lifts.</p></div>
+    </div>
+    <div class="amenity">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-7-4-7 4z"></path></svg></span>
+      <div><h3>Documentation that travels</h3><p>Every visit lands in the vehicle's digital ledger — photographed and logged — and a service summary returns to your DMS.</p></div>
+    </div>
+    <div class="amenity">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></span>
+      <div><h3>Your customer stays yours</h3><p>We do the hour; recalls, warranty, and major work flag back to your service lane. No poaching — it's in the agreement.</p></div>
+    </div>
+    <div style="margin-top:40px">
+      <a class="btn btn-ink" href="contact.html">Talk to partnerships</a>
+    </div>
+  </div>
+</section>
+
+<section id="fleet" data-screen-label="Fleet and collections" style="background:var(--night);color:var(--paper);padding:clamp(80px,10vw,150px) 0">
+  <div class="wrap">
+    <p class="label on-dark" style="margin-bottom:26px"><span class="idx">02</span>Fleet &amp; collections</p>
+    <h2 class="h2" style="max-width:18ch">One ledger for <b style="font-weight:600">the whole collection.</b></h2>
+    <p style="max-width:52ch;color:rgba(250,250,248,.65);font-size:1.02rem;line-height:1.75;margin-top:26px">Whether it's a company fleet of estates or a garage with a 911 for Sunday and a Defender for winter — every car on one account, every interval tracked, every service documented for the day you sell.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--hair-dark)">
+      <div style="padding:28px 0"><h3 style="margin-bottom:10px">Interval concierge</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">We track every car's schedule and propose the bay times. You approve from your phone.</p></div>
+      <div style="padding:28px 0"><h3 style="margin-bottom:10px">Bay blocks</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">Bring three cars to one appointment. Consecutive bays, one espresso-length wait each.</p></div>
+      <div style="padding:28px 0"><h3 style="margin-bottom:10px">Resale-grade records</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">The collection's full ledger — photos, torque logs, fluids by approval code — exports with each car.</p></div>
+    </div>
+    <div style="margin-top:clamp(36px,4vw,52px)">
+      <a class="btn btn-ghost on-dark" href="contact.html">Enquire about collections</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="index.html" style="color:var(--paper)"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+        <p>The one-hour service club for European marques. Factory-spec care, in lounges you'll actually want to sit in.</p>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <a href="index.html#services">The Line</a><a href="index.html#hour">The Hour</a><a href="index.html#care">Care Menu</a><a href="index.html#membership">Membership</a><a href="index.html#locations">Locations</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="story.html">Our story</a><a href="careers.html">Careers</a><a href="careers.html#program">Master technician program</a><a href="press.html">Press</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="gift.html">Gift the Hour</a><a href="partners.html">Paddock for dealerships</a><a href="partners.html#fleet">Fleet &amp; collections</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Paddock Motor Company · paddockoil.com</span>
+      <span>All marque names are the property of their respective manufacturers and indicate service specialization only.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+</body>
+</html>

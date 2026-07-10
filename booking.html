@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Paddock — Reserve your hour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpolygon points='48,17 63.5,35.5 32.5,35.5' fill='%230F3D2E'/%3E%3Ccircle cx='48' cy='52' r='22' fill='%230F3D2E'/%3E%3C/svg%3E">
+<script src="paddock-loader.js"></script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;background:#FAFAF8;color:#0D0F11;-webkit-font-smoothing:antialiased}
+  ::selection{background:#0F3D2E;color:#FAFAF8}
+  a{color:#0D0F11}
+  a:hover{color:#0F3D2E}
+  input{font-family:inherit}
+  @keyframes stepIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media(max-width:760px){aside{display:none !important}}
+</style>
+</helmet>
+
+<!-- ================= CONFIRMED ================= -->
+<sc-if value="{{ confirmed }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Booking confirmed" style="min-height:100vh;background:#0A0C0D;color:#FAFAF8;display:flex;flex-direction:column">
+    <div style="height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;border-bottom:1px solid rgba(250,250,248,.14)">
+      <a href="index.html" style="font-family:'Baskervville',Georgia,serif;font-size:21px;letter-spacing:.01em;color:#FAFAF8;text-decoration:none;display:flex;align-items:center;gap:11px"><svg width="24" height="24" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+      <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Reservation confirmed</span>
+    </div>
+    <div style="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:760px;width:100%;margin:0 auto;padding:80px 32px;animation:stepIn .8s cubic-bezier(.22,1,.36,1)">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:30px">
+        <span style="width:64px;height:1px;background:rgba(250,250,248,.45)"></span>
+        <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.9)">Reference · <span style="color:#C98A2B">{{ refCode }}</span></span>
+      </div>
+      <h1 style="font-weight:300;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2.8rem,6vw,5.2rem)">The bay is <b style="font-weight:600">yours.</b></h1>
+      <p style="margin-top:26px;color:rgba(250,250,248,.75);font-size:1.08rem;line-height:1.65;max-width:46ch">{{ confirmLine }} Your espresso order will be waiting — the clock starts when the hood goes up.</p>
+      <div style="margin-top:44px;border-top:1px solid rgba(250,250,248,.14)">
+        <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(250,250,248,.14)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Lounge</span><span style="font-size:.98rem">{{ loungeName }}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(250,250,248,.14)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Vehicle</span><span style="font-size:.98rem">{{ vehicleLine }}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(250,250,248,.14)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Bay time</span><span style="font-size:.98rem">{{ slotLine }}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid rgba(250,250,248,.14)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Service</span><span style="font-size:.98rem">The Hour · {{ priceLine }}</span></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:44px;flex-wrap:wrap">
+        <a href="dashboard.html" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:17px 32px;border-radius:6px;background:#FAFAF8;color:#0D0F11">Open my dashboard</a>
+        <a href="#" onClick="{{ reset }}" style="display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:17px 32px;border-radius:6px;border:1px solid rgba(250,250,248,.45);color:#FAFAF8;background:transparent">Book another</a>
+      </div>
+      <p style="margin-top:40px;font-size:12px;color:rgba(250,250,248,.4);letter-spacing:.04em" data-legal="concept placeholder — legal review required">A minute over the hour and the service is free.</p>
+    </div>
+  </div>
+</sc-if>
+
+<!-- ================= FLOW ================= -->
+<sc-if value="{{ notConfirmed }}" hint-placeholder-val="{{ true }}">
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#FAFAF8">
+
+  <!-- top bar -->
+  <div style="height:64px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,3vw,44px);border-bottom:1px solid rgba(13,15,17,.10);background:rgba(250,250,248,.92);position:sticky;top:0;z-index:50">
+    <a href="index.html" style="font-family:'Baskervville',Georgia,serif;font-size:21px;letter-spacing:.01em;color:#0D0F11;text-decoration:none;display:flex;align-items:center;gap:11px"><svg width="24" height="24" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+    <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Reserve · The Hour</span>
+    <a href="index.html" style="font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#8B9096">Exit ✕</a>
+  </div>
+  <div style="height:2px;background:rgba(13,15,17,.08)"><div style="{{ progressStyle }}"></div></div>
+
+  <!-- body -->
+  <div style="flex:1;display:flex;max-width:1360px;width:100%;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);gap:clamp(32px,6vw,110px)">
+
+    <!-- step rail -->
+    <aside style="width:230px;flex-shrink:0;padding:64px 0;display:none;display:flex;flex-direction:column;gap:4px" data-screen-label="Step rail">
+      <sc-for list="{{ railSteps }}" as="s" hint-placeholder-count="4">
+        <a href="#" onClick="{{ s.onJump }}" style="{{ s.style }}">
+          <span style="{{ s.numStyle }}">{{ s.num }}</span>
+          <span style="display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:.95rem;font-weight:500;letter-spacing:-.01em">{{ s.title }}</span>
+            <span style="font-size:11.5px;color:#8B9096;letter-spacing:.02em">{{ s.value }}</span>
+          </span>
+        </a>
+      </sc-for>
+    </aside>
+
+    <!-- content -->
+    <main style="flex:1;min-width:0;padding:64px 0 140px">
+
+      <!-- STEP 1 · LOUNGE -->
+      <sc-if value="{{ isStep0 }}" hint-placeholder-val="{{ true }}">
+        <div data-screen-label="Choose lounge" style="animation:stepIn .7s cubic-bezier(.22,1,.36,1)">
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096;margin-bottom:22px">Step 1 of 4 · Lounge</p>
+          <h1 style="font-weight:300;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2rem,4vw,3.6rem);max-width:18ch">Where should the espresso be waiting?</h1>
+          <div style="display:flex;max-width:460px;margin-top:36px;border:1px solid rgba(13,15,17,.3);border-radius:6px;overflow:hidden;background:#fff">
+            <input value="{{ query }}" onChange="{{ onQuery }}" type="text" placeholder="Search city or ZIP" aria-label="Search lounges" style="flex:1;border:none;outline:none;padding:15px 20px;font-size:14.5px;background:transparent;color:#0D0F11"></input>
+          </div>
+          <div style="margin-top:32px;border-top:1px solid rgba(13,15,17,.10)">
+            <sc-for list="{{ lounges }}" as="l" hint-placeholder-count="6">
+              <a href="#" onClick="{{ l.onPick }}" style="{{ l.style }}">
+                <span style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-size:1.05rem;font-weight:500;letter-spacing:-.01em">{{ l.name }}</span>
+                  <span style="font-size:12px;color:#8B9096;letter-spacing:.04em">{{ l.meta }}</span>
+                </span>
+                <span style="display:flex;align-items:center;gap:18px">
+                  <span style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#1C6B4F">{{ l.next }}</span>
+                  <span style="{{ l.tickStyle }}">✓</span>
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- STEP 2 · VEHICLE -->
+      <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Choose vehicle" style="animation:stepIn .7s cubic-bezier(.22,1,.36,1)">
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096;margin-bottom:22px">Step 2 of 4 · Vehicle</p>
+          <h1 style="font-weight:300;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2rem,4vw,3.6rem);max-width:16ch">What are we looking after?</h1>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:44px">
+            <sc-for list="{{ marques }}" as="m" hint-placeholder-count="8">
+              <a href="#" onClick="{{ m.onPick }}" style="{{ m.style }}">
+                <span style="font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600">{{ m.name }}</span>
+                <span style="font-size:10.5px;letter-spacing:.08em;color:#8B9096;text-transform:uppercase">{{ m.code }}</span>
+              </a>
+            </sc-for>
+          </div>
+          <sc-if value="{{ marquePicked }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:44px;max-width:560px;display:grid;grid-template-columns:2fr 1fr;gap:12px">
+              <label style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Model</span>
+                <input value="{{ model }}" onChange="{{ onModel }}" type="text" placeholder="{{ modelHint }}" style="border:1px solid rgba(13,15,17,.3);border-radius:6px;padding:15px 18px;font-size:14.5px;background:#fff;color:#0D0F11;outline:none"></input>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:8px">
+                <span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Year</span>
+                <input value="{{ year }}" onChange="{{ onYear }}" type="text" inputmode="numeric" placeholder="2022" style="border:1px solid rgba(13,15,17,.3);border-radius:6px;padding:15px 18px;font-size:14.5px;background:#fff;color:#0D0F11;outline:none"></input>
+              </label>
+            </div>
+            <p style="margin-top:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#1C6B4F">{{ oilLine }}</p>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- STEP 3 · BAY TIME -->
+      <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Choose bay time" style="animation:stepIn .7s cubic-bezier(.22,1,.36,1)">
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096;margin-bottom:22px">Step 3 of 4 · Bay time</p>
+          <h1 style="font-weight:300;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2rem,4vw,3.6rem);max-width:16ch">Pick your hour.</h1>
+          <div style="display:flex;gap:10px;margin-top:44px;overflow-x:auto;padding-bottom:8px">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+              <a href="#" onClick="{{ d.onPick }}" style="{{ d.style }}">
+                <span style="font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;opacity:.6">{{ d.dow }}</span>
+                <span style="font-size:1.5rem;font-weight:300;font-variant-numeric:tabular-nums">{{ d.dom }}</span>
+              </a>
+            </sc-for>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px;margin-top:28px;max-width:820px">
+            <sc-for list="{{ times }}" as="t" hint-placeholder-count="10">
+              <a href="#" onClick="{{ t.onPick }}" style="{{ t.style }}">{{ t.label }}</a>
+            </sc-for>
+          </div>
+          <p style="margin-top:30px;font-size:12.5px;color:#8B9096;letter-spacing:.02em">{{ bayNote }}</p>
+        </div>
+      </sc-if>
+
+      <!-- STEP 4 · CONFIRM -->
+      <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+        <div data-screen-label="Confirm" style="animation:stepIn .7s cubic-bezier(.22,1,.36,1)">
+          <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096;margin-bottom:22px">Step 4 of 4 · Confirm</p>
+          <h1 style="font-weight:300;letter-spacing:-.02em;line-height:1.06;font-size:clamp(2rem,4vw,3.6rem);max-width:16ch">Sixty minutes, <b style="font-weight:600">reserved.</b></h1>
+          <div style="margin-top:44px;max-width:640px;border-top:1px solid rgba(13,15,17,.10)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(13,15,17,.10)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Lounge</span><span style="font-size:1rem;font-weight:500">{{ loungeName }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(13,15,17,.10)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Vehicle</span><span style="font-size:1rem;font-weight:500">{{ vehicleLine }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(13,15,17,.10)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Oil specification</span><span style="font-size:1rem;font-weight:500;color:#1C6B4F">{{ oilCode }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(13,15,17,.10)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">Bay time</span><span style="font-size:1rem;font-weight:500">{{ slotLine }}</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 0;border-bottom:1px solid rgba(13,15,17,.10)"><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:#8B9096">The Hour</span><span style="font-size:1.35rem;font-weight:300;font-variant-numeric:tabular-nums">{{ priceLine }}</span></div>
+          </div>
+          <p style="margin-top:26px;font-size:12.5px;color:#8B9096;max-width:52ch;line-height:1.65" data-legal="concept placeholder — legal review required">Hood up to hood down in sixty minutes — a minute over and the service is free. Cancel or move your bay up to two hours before, no charge.</p>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <!-- bottom bar -->
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(250,250,248,.92);backdrop-filter:blur(20px);border-top:1px solid rgba(13,15,17,.10)">
+    <div style="max-width:1360px;margin:0 auto;padding:0 clamp(20px,4.5vw,64px);height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px">
+      <a href="#" onClick="{{ onBack }}" style="{{ backStyle }}">← Back</a>
+      <div style="display:flex;align-items:center;gap:28px">
+        <span style="font-size:12.5px;color:#8B9096;letter-spacing:.02em">{{ footSummary }}</span>
+        <a href="#" onClick="{{ onNext }}" style="{{ nextStyle }}">{{ nextLabel }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;memberMode&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;State&quot;}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, maxStep: 0, confirmed: false,
+    query: '', lounge: null, marque: null, model: '', year: '',
+    dayIdx: 0, time: null,
+  };
+
+  data() {
+    return {
+      lounges: [
+        { name: 'Henderson · Flagship', meta: 'NV · 2.1 mi', next: 'Next bay 1:00 PM' },
+        { name: 'Las Vegas · Summerlin', meta: 'NV · 9.4 mi', next: 'Next bay 12:00 PM' },
+        { name: 'Scottsdale', meta: 'AZ · 254 mi', next: 'Next bay 2:00 PM' },
+        { name: 'Newport Beach', meta: 'CA · 262 mi', next: 'Next bay 11:00 AM' },
+        { name: 'Palo Alto', meta: 'CA · 528 mi', next: 'Next bay 3:00 PM' },
+        { name: 'San Diego · La Jolla', meta: 'CA · 330 mi', next: 'Next bay 1:00 PM' },
+      ],
+      marques: [
+        { name: 'Porsche', code: 'C40 / A40' },
+        { name: 'BMW', code: 'LL-04' },
+        { name: 'Mercedes-AMG', code: 'MB 229.52' },
+        { name: 'Audi', code: 'VW 511 00' },
+        { name: 'Land Rover', code: 'STJLR.51.5122' },
+        { name: 'Volvo', code: 'VCC RBS0-2AE' },
+        { name: 'Bentley', code: 'VW 511 00' },
+        { name: 'Other European', code: 'We\u2019ll match it' },
+      ],
+      modelHints: {
+        'Porsche': '911 Carrera', 'BMW': 'M340i', 'Mercedes-AMG': 'C 43', 'Audi': 'S4',
+        'Land Rover': 'Defender 110', 'Volvo': 'XC90', 'Bentley': 'Continental GT', 'Other European': 'Model',
+      },
+    };
+  }
+
+  btn(bg, fg, disabled) {
+    return {
+      display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '12px',
+      fontSize: '12px', fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase',
+      textDecoration: 'none', padding: '17px 40px', borderRadius: '6px', background: bg, color: fg,
+      opacity: disabled ? .35 : 1, pointerEvents: disabled ? 'none' : 'auto',
+      transition: 'all .35s cubic-bezier(.22,1,.36,1)', cursor: 'pointer',
+    };
+  }
+
+  renderVals() {
+    const S = this.state, D = this.data();
+    const member = this.props.memberMode ?? false;
+    const stop = (fn) => (e) => { e.preventDefault(); fn(); };
+    const set = (patch) => this.setState(patch);
+    const hair = '1px solid rgba(13,15,17,.10)';
+
+    /* step rail */
+    const stepDefs = [
+      { title: 'Lounge', value: S.lounge ? S.lounge.name : '—' },
+      { title: 'Vehicle', value: S.marque ? (S.marque.name + (S.model ? ' ' + S.model : '')) : '—' },
+      { title: 'Bay time', value: S.time ? this.slotLine() : '—' },
+      { title: 'Confirm', value: member ? 'Included · Club' : 'From $265' },
+    ];
+    const railSteps = stepDefs.map((d, i) => {
+      const active = i === S.step, reachable = i <= S.maxStep;
+      return {
+        num: '0' + (i + 1), title: d.title, value: d.value,
+        onJump: stop(() => { if (reachable) set({ step: i }); }),
+        style: {
+          display: 'grid', gridTemplateColumns: '34px 1fr', gap: '14px', alignItems: 'start',
+          padding: '18px 0', borderBottom: hair, textDecoration: 'none',
+          color: active ? '#0D0F11' : (reachable ? '#44484D' : '#8B9096'),
+          opacity: reachable ? 1 : .5, cursor: reachable ? 'pointer' : 'default',
+        },
+        numStyle: {
+          fontSize: '11px', letterSpacing: '.18em', fontWeight: 600, paddingTop: '3px',
+          color: i < S.step ? '#1C6B4F' : (active ? '#0D0F11' : '#8B9096'),
+        },
+      };
+    });
+
+    /* lounges */
+    const q = S.query.trim().toLowerCase();
+    const lounges = D.lounges
+      .filter((l) => !q || (l.name + ' ' + l.meta).toLowerCase().includes(q))
+      .map((l) => {
+        const sel = S.lounge && S.lounge.name === l.name;
+        return {
+          ...l,
+          onPick: stop(() => set({ lounge: l, maxStep: Math.max(S.maxStep, 1) })),
+          style: {
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '24px',
+            padding: '22px ' + (sel ? '20px' : '8px'), borderBottom: hair, textDecoration: 'none', color: '#0D0F11',
+            background: sel ? '#fff' : 'transparent',
+            boxShadow: sel ? 'inset 3px 0 0 #0F3D2E' : 'none',
+            transition: 'all .35s cubic-bezier(.22,1,.36,1)', cursor: 'pointer',
+          },
+          tickStyle: {
+            width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: '12px', flexShrink: 0,
+            background: sel ? '#0F3D2E' : 'transparent', color: sel ? '#FAFAF8' : 'transparent',
+            border: sel ? '1px solid #0F3D2E' : '1px solid rgba(13,15,17,.25)',
+            transition: 'all .3s',
+          },
+        };
+      });
+
+    /* marques */
+    const marques = D.marques.map((m) => {
+      const sel = S.marque && S.marque.name === m.name;
+      return {
+        ...m,
+        onPick: stop(() => set({ marque: m, maxStep: Math.max(S.maxStep, 2) })),
+        style: {
+          display: 'flex', flexDirection: 'column', gap: '10px', padding: '26px 20px',
+          border: sel ? '1px solid #0F3D2E' : '1px solid rgba(13,15,17,.18)', borderRadius: '6px',
+          background: sel ? '#0F3D2E' : '#fff', color: sel ? '#FAFAF8' : '#0D0F11',
+          textDecoration: 'none', transition: 'all .35s cubic-bezier(.22,1,.36,1)', cursor: 'pointer',
+        },
+      };
+    });
+
+    /* days */
+    const now = new Date();
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(now.getTime() + i * 864e5);
+      const sel = S.dayIdx === i;
+      return {
+        dow: i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' }),
+        dom: String(d.getDate()),
+        onPick: stop(() => set({ dayIdx: i, time: null })),
+        style: {
+          display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px',
+          minWidth: '76px', padding: '16px 10px', borderRadius: '6px', textDecoration: 'none',
+          border: sel ? '1px solid #0F3D2E' : '1px solid rgba(13,15,17,.18)',
+          background: sel ? '#0F3D2E' : '#fff', color: sel ? '#FAFAF8' : '#0D0F11',
+          transition: 'all .3s', cursor: 'pointer', flexShrink: 0,
+        },
+      };
+    });
+
+    /* times — deterministic availability */
+    const times = Array.from({ length: 10 }, (_, i) => {
+      const h = 8 + i;
+      const label = (h > 12 ? h - 12 : h) + ':00 ' + (h >= 12 ? 'PM' : 'AM');
+      const taken = ((S.dayIdx * 7 + i * 3) % 11) < 3 && !(member && (h === 12 || h === 17));
+      const sel = S.time === label;
+      const priority = member && (h === 12 || h === 17);
+      return {
+        label: label + (priority ? ' ·' : ''),
+        onPick: taken ? stop(() => {}) : stop(() => set({ time: label, maxStep: Math.max(S.maxStep, 3) })),
+        style: {
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px 10px',
+          fontSize: '13px', fontWeight: 600, letterSpacing: '.06em', fontVariantNumeric: 'tabular-nums',
+          borderRadius: '6px', textDecoration: 'none',
+          border: sel ? '1px solid #0F3D2E' : (priority ? '1px solid rgba(28,107,79,.5)' : '1px solid rgba(13,15,17,.18)'),
+          background: sel ? '#0F3D2E' : (taken ? 'transparent' : '#fff'),
+          color: sel ? '#FAFAF8' : (taken ? 'rgba(13,15,17,.25)' : '#0D0F11'),
+          textDecoration2: 'none', cursor: taken ? 'default' : 'pointer',
+          textDecorationLine: taken ? 'line-through' : 'none',
+          transition: 'all .3s',
+        },
+      };
+    });
+
+    /* gating + nav */
+    const canNext = [!!S.lounge, !!S.marque, !!S.time, true][S.step];
+    const last = S.step === 3;
+    const onNext = stop(() => {
+      if (!canNext) return;
+      if (last) this.setState({ confirmed: true });
+      else set({ step: S.step + 1, maxStep: Math.max(S.maxStep, S.step + 1) });
+    });
+    const onBack = stop(() => { if (S.step > 0) set({ step: S.step - 1 }); });
+
+    const oilCode = S.marque ? S.marque.code : '—';
+    const vehicleLine = S.marque
+      ? [S.year, S.marque.name === 'Other European' ? '' : S.marque.name, S.model].filter(Boolean).join(' ') || S.marque.name
+      : '—';
+
+    return {
+      confirmed: S.confirmed, notConfirmed: !S.confirmed,
+      isStep0: S.step === 0, isStep1: S.step === 1, isStep2: S.step === 2, isStep3: S.step === 3,
+      progressStyle: { height: '2px', background: '#0F3D2E', width: (((S.step + 1) / 4) * 100) + '%', transition: 'width .5s cubic-bezier(.22,1,.36,1)' },
+      railSteps, lounges, marques, days, times,
+      query: S.query, onQuery: (e) => set({ query: e.target.value }),
+      marquePicked: !!S.marque,
+      model: S.model, onModel: (e) => set({ model: e.target.value }),
+      year: S.year, onYear: (e) => set({ year: e.target.value }),
+      modelHint: S.marque ? D.modelHints[S.marque.name] : 'Model',
+      oilLine: S.marque ? 'Factory approval matched · ' + oilCode : '',
+      oilCode,
+      bayNote: member
+        ? 'Green-ruled bays are member priority. Struck-through hours are taken.'
+        : 'Struck-through hours are taken. Club members see priority bays, today or tomorrow — always.',
+      loungeName: S.lounge ? S.lounge.name : '—',
+      vehicleLine,
+      slotLine: this.slotLine(),
+      priceLine: member ? 'Included · Club' : 'From $265',
+      confirmLine: S.lounge ? 'The ' + S.lounge.name.split(' ·')[0] + ' team has your specification.' : 'The team has your specification.',
+      refCode: 'PDK-' + String(1000 + ((S.dayIdx + 1) * 137) % 9000),
+      footSummary: ['Choose a lounge to continue', 'Choose your marque to continue', 'Pick an hour to continue', ''][S.step] && !canNext ? ['Choose a lounge to continue', 'Choose your marque to continue', 'Pick an hour to continue', ''][S.step] : (S.lounge ? [S.lounge.name.split(' ·')[0], vehicleLine !== '—' ? vehicleLine : null, S.time ? this.slotLine() : null].filter(Boolean).join(' · ') : ''),
+      onNext, onBack,
+      nextLabel: last ? 'Confirm reservation' : 'Continue',
+      nextStyle: this.btn(last ? '#0F3D2E' : '#0D0F11', '#FAFAF8', !canNext),
+      backStyle: {
+        fontSize: '12px', fontWeight: 600, letterSpacing: '.14em', textTransform: 'uppercase',
+        textDecoration: 'none', color: '#8B9096',
+        visibility: S.step === 0 ? 'hidden' : 'visible', cursor: 'pointer',
+      },
+      reset: (e) => { e.preventDefault(); this.setState({ confirmed: false, step: 0 }); },
+    };
+  }
+
+  slotLine() {
+    const S = this.state;
+    if (!S.time) return '—';
+    const d = new Date(Date.now() + S.dayIdx * 864e5);
+    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + S.time;
+  }
+}
+</script>
+</body>
+</html>

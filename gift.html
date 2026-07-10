@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Paddock — Gift the Hour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paddock.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpolygon points='48,17 63.5,35.5 32.5,35.5' fill='%230F3D2E'/%3E%3Ccircle cx='48' cy='52' r='22' fill='%230F3D2E'/%3E%3C/svg%3E">
+<script src="paddock-loader.js"></script>
+<style>
+  .page-head{padding:clamp(120px,14vw,190px) 0 clamp(44px,5vw,72px)}
+  .page-head h1{font-size:clamp(2.6rem,5.4vw,4.6rem);max-width:18ch}
+</style>
+</helmet>
+
+<nav class="scrolled" data-screen-label="Nav">
+  <div class="nav-left">
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#services">Service</a>
+      <a class="nav-link" href="index.html#membership">Membership</a>
+      <a class="nav-link" href="index.html#locations">Locations</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-ico" href="dashboard.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></a>
+    <a class="btn btn-paper" href="booking.html">Book</a>
+  </div>
+</nav>
+
+<header class="page-head" data-screen-label="Gift head">
+  <div class="wrap" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(40px,6vw,100px);align-items:center">
+    <div>
+      <p class="label" style="margin-bottom:26px"><span class="idx">01</span>Gift the Hour</p>
+      <h1>For the person whose car is <b style="font-weight:600">their sanctuary.</b></h1>
+      <p class="lede" style="margin-top:28px;max-width:48ch">One signature service, the massage chair, the espresso — $265, wrapped properly. The rare gift that says you actually know them.</p>
+      <div style="display:flex;gap:16px;margin-top:40px;flex-wrap:wrap">
+        <a class="btn btn-ink" href="booking.html">Gift the Hour</a>
+        <a class="tlink" href="index.html#hour" style="align-self:center">What the Hour includes</a>
+      </div>
+    </div>
+    <div data-screen-label="Gift card" style="position:relative;padding:34px 8px 22px">
+      <div aria-hidden="true" style="position:absolute;top:10%;left:12%;right:2%;bottom:0;background:var(--paper-warm);border:1px solid var(--hair);border-radius:10px;transform:rotate(2.5deg);box-shadow:0 24px 48px -30px rgba(13,15,17,.35)"></div>
+      <div aria-hidden="true" style="position:absolute;top:14%;left:14%;right:4%;bottom:-2%;border:1px solid var(--hair);border-radius:10px;transform:rotate(2.5deg);background:#fff"></div>
+      <div style="position:relative;background:linear-gradient(150deg,#161A1D,#0A0C0D 62%);border:1px solid rgba(250,250,248,.16);border-radius:16px;aspect-ratio:1.586;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);box-shadow:0 36px 70px -26px rgba(13,15,17,.6);transform:rotate(-3.5deg)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <span style="display:flex;align-items:center;gap:10px">
+            <svg width="26" height="26" viewBox="0 0 96 96"><circle cx="48" cy="48" r="39" fill="none" stroke="#FAFAF8" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>
+            <span style="font-family:'Baskervville',Georgia,serif;font-size:19px">Paddock</span>
+          </span>
+          <span class="label on-dark" style="color:var(--amber)">Gift card</span>
+        </div>
+        <p style="font-family:'Baskervville',Georgia,serif;font-size:clamp(1.7rem,2.4vw,2.2rem);line-height:1.2">One hour.<br>The good kind.</p>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px">
+          <span style="font-size:13px;letter-spacing:.28em;font-weight:600;font-variant-numeric:tabular-nums;color:rgba(250,250,248,.85)">NO. 000265</span>
+          <span style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:rgba(250,250,248,.5)">Any lounge · No expiry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section data-screen-label="Gift formats" style="padding:clamp(60px,8vw,110px) 0;border-top:1px solid var(--hair);margin-top:clamp(50px,6vw,80px)">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1020px">
+    <div style="border:1px solid var(--hair);border-radius:6px;padding:clamp(30px,3.4vw,46px);background:#fff;display:flex;flex-direction:column">
+      <span class="label">Digital</span>
+      <div style="font-size:clamp(2.2rem,3.6vw,3rem);font-weight:300;margin-top:20px;font-variant-numeric:tabular-nums">$265</div>
+      <p style="margin:14px 0 30px;font-size:.95rem;line-height:1.7;color:var(--ink-soft);flex:1">Delivered by email in minutes, or scheduled for the morning of. They book their own bay whenever it suits — it never expires.</p>
+      <a class="btn btn-ink" href="booking.html" style="align-self:flex-start">Send digitally</a>
+    </div>
+    <div style="border:1px solid rgba(15,61,46,.4);border-radius:6px;padding:clamp(30px,3.4vw,46px);background:linear-gradient(168deg,rgba(15,61,46,.06),#fff 55%);display:flex;flex-direction:column">
+      <span class="label" style="color:var(--green)">The linen box</span>
+      <div style="font-size:clamp(2.2rem,3.6vw,3rem);font-weight:300;margin-top:20px;font-variant-numeric:tabular-nums">$265</div>
+      <p style="margin:14px 0 30px;font-size:.95rem;line-height:1.7;color:var(--ink-soft);flex:1">A card worth keeping, in a linen box that doesn't look like it came from a gas station register. Ships in two days, anywhere we operate.</p>
+      <a class="btn btn-green" href="booking.html" style="align-self:flex-start">Order the box</a>
+    </div>
+  </div>
+</section>
+
+<section class="img-band" data-screen-label="Gift image" data-art-direction="Lounge interior — espresso in hand, bay visible through glass, warm dusk light">
+  <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=2000&q=75" alt="The Paddock lounge" loading="lazy">
+  <div class="band-caption">
+    <div class="wrap">
+      <span class="label">The Lounge</span>
+      <p>The gift is the hour, <b>not the card.</b></p>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Gift how" style="background:var(--paper-warm);border-top:1px solid var(--hair);padding:clamp(60px,8vw,110px) 0">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:26px">How it lands</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,44px)">
+      <div><span class="label" style="color:var(--green-bright)">01</span><h3 style="margin:14px 0 10px">You choose</h3><p style="font-size:.92rem;line-height:1.7;color:var(--grey)">Digital or boxed. Add a line of your own — we'll set it properly.</p></div>
+      <div><span class="label" style="color:var(--green-bright)">02</span><h3 style="margin:14px 0 10px">They book</h3><p style="font-size:.92rem;line-height:1.7;color:var(--grey)">Any lounge, any bay time. We'll already know their approval code by the time they arrive.</p></div>
+      <div><span class="label" style="color:var(--green-bright)">03</span><h3 style="margin:14px 0 10px">They get the hour</h3><p style="font-size:.92rem;line-height:1.7;color:var(--grey)">The full choreography — espresso, massage chair, torque log. You get the credit.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="index.html" style="color:var(--paper)"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+        <p>The one-hour service club for European marques. Factory-spec care, in lounges you'll actually want to sit in.</p>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <a href="index.html#services">The Line</a><a href="index.html#hour">The Hour</a><a href="index.html#care">Care Menu</a><a href="index.html#membership">Membership</a><a href="index.html#locations">Locations</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="story.html">Our story</a><a href="careers.html">Careers</a><a href="careers.html#program">Master technician program</a><a href="press.html">Press</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="gift.html">Gift the Hour</a><a href="partners.html">Paddock for dealerships</a><a href="partners.html#fleet">Fleet &amp; collections</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Paddock Motor Company · paddockoil.com</span>
+      <span>All marque names are the property of their respective manufacturers and indicate service specialization only.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+</body>
+</html>

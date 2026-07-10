@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Paddock — Careers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baskervville&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="paddock.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cpolygon points='48,17 63.5,35.5 32.5,35.5' fill='%230F3D2E'/%3E%3Ccircle cx='48' cy='52' r='22' fill='%230F3D2E'/%3E%3C/svg%3E">
+<script src="paddock-loader.js"></script>
+<style>
+  .page-head{padding:clamp(120px,14vw,190px) 0 clamp(44px,5vw,72px)}
+  .page-head h1{font-size:clamp(2.6rem,5.4vw,4.6rem);max-width:18ch}
+  .role{padding:24px 8px;border-bottom:1px solid var(--hair);display:grid;grid-template-columns:1.4fr 1fr auto;gap:24px;align-items:baseline;text-decoration:none;color:var(--ink);transition:padding-left .35s var(--ease)}
+  .role:hover{padding-left:16px;color:var(--ink)}
+  .role .r-title{font-size:1.05rem;font-weight:500}
+  .role .r-loc{font-size:.9rem;color:var(--grey)}
+  .role .r-go{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+</style>
+</helmet>
+
+<nav class="scrolled" data-screen-label="Nav">
+  <div class="nav-left">
+    <a class="wordmark" href="index.html"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+    <div class="nav-links">
+      <a class="nav-link" href="index.html#services">Service</a>
+      <a class="nav-link" href="index.html#membership">Membership</a>
+      <a class="nav-link" href="index.html#locations">Locations</a>
+    </div>
+  </div>
+  <div class="nav-right">
+    <a class="nav-ico" href="dashboard.html" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"></circle><path d="M4.5 20.5c1.4-3.6 4.2-5.4 7.5-5.4s6.1 1.8 7.5 5.4"></path></svg></a>
+    <a class="btn btn-paper" href="booking.html">Book</a>
+  </div>
+</nav>
+
+<header class="page-head" data-screen-label="Careers head">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:26px"><span class="idx">01</span>Careers</p>
+    <h1>Work on cars <b style="font-weight:600">people love.</b></h1>
+    <p class="lede" style="margin-top:28px;max-width:54ch">Paddock was built by enthusiasts, and it's staffed by them. If you know why a lifetime fluid isn't, or why the espresso matters as much as the torque log — we should talk.</p>
+  </div>
+</header>
+
+<section data-screen-label="Careers values" style="padding-bottom:clamp(60px,8vw,100px)">
+  <div class="wrap">
+    <div class="amenity" style="border-top:1px solid var(--hair)">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7v5l3.2 2"></path></svg></span>
+      <div><h3>Choreography, not hurry</h3><p>The hour is a discipline, not a stopwatch culture. Every step has time budgeted to be done properly — that's the whole point.</p></div>
+    </div>
+    <div class="amenity">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3v7a6 6 0 0 0 12 0V3M9 3v4M15 3v4M12 16v5M8 21h8"></path></svg></span>
+      <div><h3>Paid mastery</h3><p>Factory certification on the clock, tool budgets, and marque rotations. Your skills appreciate here — like the cars.</p></div>
+    </div>
+    <div class="amenity">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 17 l4 -10 4 8 3 -5 5 7 M3 20 h18"></path></svg></span>
+      <div><h3>Your name on the work</h3><p>The technician who does the work walks the owner through it. Photographed, logged, signed. Pride is the quality system.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-screen-label="Open roles" style="background:var(--paper-warm);border-top:1px solid var(--hair);padding:clamp(70px,9vw,120px) 0">
+  <div class="wrap">
+    <p class="label" style="margin-bottom:26px">Open roles</p>
+    <h2 class="h2" style="max-width:16ch">The current <b style="font-weight:600">grid.</b></h2>
+    <div style="margin-top:clamp(40px,5vw,60px);border-top:1px solid var(--hair)">
+      <a class="role" href="contact.html"><span class="r-title">Master Technician</span><span class="r-loc">Encinitas · Flagship</span><span class="r-go">Apply →</span></a>
+      <a class="role" href="contact.html"><span class="r-title">Bay Technician</span><span class="r-loc">Scottsdale · Austin · Bellevue</span><span class="r-go">Apply →</span></a>
+      <a class="role" href="contact.html"><span class="r-title">Service Advisor</span><span class="r-loc">Greenwich · Short Hills</span><span class="r-go">Apply →</span></a>
+      <a class="role" href="contact.html"><span class="r-title">Lounge Barista</span><span class="r-loc">Denver · Cherry Creek</span><span class="r-go">Apply →</span></a>
+      <a class="role" href="contact.html"><span class="r-title">Lounge General Manager</span><span class="r-loc">Nashville · Green Hills</span><span class="r-go">Apply →</span></a>
+    </div>
+    <p class="body-s" style="margin-top:28px">Don't see your lounge? Write us anyway — <b style="color:var(--ink)">careers@paddockoil.com</b>. Enthusiasm travels.</p>
+  </div>
+</section>
+
+<section class="img-band" data-screen-label="Careers image" data-art-direction="Technician's hands at the fill, dark bay, shallow DOF — the craft, not the uniform">
+  <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=2000&q=75" alt="A Paddock technician at work" loading="lazy">
+  <div class="band-caption">
+    <div class="wrap">
+      <span class="label">Inside the bay</span>
+      <p>The interview question is simple: <b>what do you drive?</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="program" data-screen-label="Master technician program" style="background:var(--night);color:var(--paper);padding:clamp(80px,10vw,150px) 0;position:relative;overflow:hidden">
+  <div class="wrap" style="position:relative">
+    <p class="label on-dark" style="margin-bottom:26px"><span class="idx">02</span>Master technician program</p>
+    <h2 class="h2" style="max-width:18ch">Eighteen months to <b style="font-weight:600">the bay plaque.</b></h2>
+    <p style="max-width:52ch;color:rgba(250,250,248,.65);font-size:1.02rem;line-height:1.75;margin-top:26px">A paid path from capable wrench to marque master. Factory scan tooling — ISTA, XENTRY, PIWIS, ODIS — rotations across every marque we serve, and the torque discipline that defines the house. Graduates get their name on the bay and first pick of new lounges.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--hair-dark)">
+      <div style="padding:28px 0"><span class="label on-dark">Months 1–6</span><h3 style="margin:14px 0 10px">Foundations</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">The 38-point inspection, fluids and filtration, the choreography of the hour — under a master's eye.</p></div>
+      <div style="padding:28px 0"><span class="label on-dark">Months 7–14</span><h3 style="margin:14px 0 10px">Marque rotations</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">Porsche to Land Rover, factory tools and factory procedures. You learn why each marque is different, not just how.</p></div>
+      <div style="padding:28px 0"><span class="label on-dark">Months 15–18</span><h3 style="margin:14px 0 10px">Mastery</h3><p style="font-size:.9rem;line-height:1.65;color:rgba(250,250,248,.62)">Diagnostics, pre-purchase inspections, and running a bay solo. Then the plaque goes up.</p></div>
+    </div>
+    <div style="margin-top:clamp(36px,4vw,52px)">
+      <a class="btn btn-ghost on-dark" href="contact.html">Apply to the program</a>
+    </div>
+  </div>
+</section>
+
+<footer data-screen-label="Footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="index.html" style="color:var(--paper)"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="39" fill="none" stroke="currentColor" stroke-width="8" stroke-dasharray="1.3 2.784" transform="rotate(-90 48 48)"></circle><rect x="46.6" y="1" width="2.8" height="14" fill="#C98A2B"></rect><polygon points="48,30.2 58.4,42.7 37.6,42.7" fill="#1C6B4F"></polygon><circle cx="48" cy="52" r="14.7" fill="#1C6B4F"></circle></svg>Paddock</a>
+        <p>The one-hour service club for European marques. Factory-spec care, in lounges you'll actually want to sit in.</p>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <a href="index.html#services">The Line</a><a href="index.html#hour">The Hour</a><a href="index.html#care">Care Menu</a><a href="index.html#membership">Membership</a><a href="index.html#locations">Locations</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="story.html">Our story</a><a href="careers.html">Careers</a><a href="careers.html#program">Master technician program</a><a href="press.html">Press</a>
+      </div>
+      <div>
+        <h4>More</h4>
+        <a href="gift.html">Gift the Hour</a><a href="partners.html">Paddock for dealerships</a><a href="partners.html#fleet">Fleet &amp; collections</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Paddock Motor Company · paddockoil.com</span>
+      <span>All marque names are the property of their respective manufacturers and indicate service specialization only.</span>
+    </div>
+  </div>
+</footer>
+</x-dc>
+</body>
+</html>
